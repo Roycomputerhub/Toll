@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roy Computer Hub – All Digital Tools in One Place</title>
+  <meta name="description" content="Roy Computer Hub — Access all essential digital tools like photo resizer, resume maker, and more from one ultra-fast link hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.v12.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ===== SUBTLE BACKGROUND GLOW ===== -->
+  <div class="bg-glow"></div>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <img src="logo.png" class="brand-logo" alt="Roy Hub Logo" />
+        <span class="brand-text">Roy Hub</span>
+      </a>
+      <div class="navbar-links">
+        <a href="#search-section" class="nav-link">Tools</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="https://wa.me/919395730966" target="_blank" rel="noopener" class="nav-btn">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div class="main-wrapper">
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="hero-badge">
+        <span>v2.0 • The Ultimate Toolkit</span>
+        <i data-lucide="arrow-right" class="badge-icon"></i>
+      </div>
+      <h1 class="hero-title">Roy Computer Hub</h1>
+      <p class="hero-subtitle">Everything You Need. One Place.</p>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-tools">0</span>
+        <span class="stat-label">Tools</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-visitors">0</span>
+        <span class="stat-label">Total Visitors</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">&lt;2s</span>
+        <span class="stat-label">Load Time</span>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <section class="search-section" id="search-section">
+      <div class="search-container" style="max-width: 760px;">
+        <div class="search-wrapper" onclick="openCommandPalette()">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" class="search-input" placeholder="Search for tools..." autocomplete="off" readonly style="cursor: pointer;" />
+        </div>
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Tools</button>
+          <button class="filter-btn" data-filter="media">Media</button>
+          <button class="filter-btn" data-filter="document">Document</button>
+          <button class="filter-btn" data-filter="utility">Utility</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <main class="tools-section" id="tools-section">
+      <div class="tools-grid" id="tools-grid"></div>
+      <p class="no-results" id="no-results" style="display:none;">No tools found matching your search.</p>
+      <div class="loader" id="loader">
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+      </div>
+    </main>
+
+    <!-- FEEDBACK SECTION -->
+    <section class="feedback-section" id="feedback">
+      <div class="feedback-header">
+        <h2>Wall of Love</h2>
+        <p>What our community is saying about Roy Hub.</p>
+      </div>
+
+      <div class="feedback-action-bar">
+        <div class="inline-feedback-form">
+          <div class="stars-select" id="star-select">
+            <i data-lucide="star" data-val="1"></i>
+            <i data-lucide="star" data-val="2"></i>
+            <i data-lucide="star" data-val="3"></i>
+            <i data-lucide="star" data-val="4"></i>
+            <i data-lucide="star" data-val="5"></i>
+          </div>
+          <div class="form-inputs">
+            <input type="text" id="feedback-name" placeholder="Your Name" autocomplete="off" />
+            <input type="text" id="feedback-text" placeholder="Share your experience..." autocomplete="off" />
+            <button id="feedback-submit" class="btn-post">Post</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviews-list">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo-text">Roy Computer Hub</div>
+          <div class="footer-tagline">Premium Digital Toolkit • Developer: Kanak</div>
+        </div>
+        <div class="footer-contact">
+          <a href="https://wa.me/919395730966" target="_blank" rel="noopener" class="footer-contact-link">
+            <i data-lucide="phone"></i> Call / WhatsApp
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== COMMAND PALETTE MODAL ===== -->
+  <div class="cmd-palette-overlay" id="cmd-palette">
+    <div class="cmd-palette-modal">
+      <div class="cmd-header">
+        <i data-lucide="search" class="cmd-icon"></i>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="What tool do you need?..." autocomplete="off">
+        <button class="cmd-close" id="cmd-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="cmd-results" id="cmd-results">
+        <div class="cmd-empty">Type to search tools instantly...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+  <a href="https://wa.me/919395730966" target="_blank" rel="noopener" class="floating-wa-btn" aria-label="Chat with us on WhatsApp for Help">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <script src="script.v12.js"></script>
+</body>
+</html>
